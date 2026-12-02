@@ -1,0 +1,16 @@
+name: H1 called cache writer
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    cache-mode: write
+    steps:
+      - run: printf '%s\n' 'H1_CALLED_CACHE_MARKER' > h1-cache-marker.txt
+      - uses: actions/cache/save@v4.3.0
+        with:
+          path: h1-cache-marker.txt
+          key: h1-called-write-${{ github.run_id }}
