@@ -1,0 +1,9 @@
+name: H1 caller cache read cap
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  call:
+    cache-mode: read
+    uses: ./.github/workflows/h1-called-cache-write.yml
